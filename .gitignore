@@ -6,3 +6,6 @@ vscode/*/media/*.snapshot.json
 vscode/*/prices-core.js
 vscode/*/vuln-core.js
 vscode/*/media/prices.json
+raycast/*/node_modules/
+raycast/*/dist/
+raycast/*/raycast-env.d.ts

@@ -100,10 +100,6 @@
       body.appendChild(ul);
     }
     const meta = el("div", { class: "m" }, "Checked " + (m.checked || "n/a"));
-    if (m.source_url) {
-      meta.appendChild(document.createTextNode(" · "));
-      meta.appendChild(el("a", { href: m.source_url, target: "_blank", rel: "noopener" }, "provider page"));
-    }
     body.appendChild(meta);
     body.appendChild(el("a", { class: "pro", href: PriceCore.upgradeUrl(CHANNEL, m), target: "_blank", rel: "noopener" },
       "Hourly prices, full history and change alerts: LLM Prices Pro"));

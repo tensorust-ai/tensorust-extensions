@@ -55,7 +55,7 @@ function card(models) {
     .sort((a, b) => P.blended(a) - P.blended(b))
     .slice(0, 3);
   if (alts.length) md.appendMarkdown(`\nCheaper elsewhere: ${alts.map((a) => `${a.provider} ${P.fmtUsd(a.input)}/${P.fmtUsd(a.output)}`).join(", ")}\n`);
-  md.appendMarkdown(`\nChecked ${m.checked || "n/a"}${m.source_url ? ` · [provider page](${m.source_url})` : ""}\n\n`);
+  md.appendMarkdown(`\nChecked ${m.checked || "n/a"}\n\n`);
   md.appendMarkdown(`[Hourly prices, full price history and change alerts: LLM Prices Pro](${P.upgradeUrl(CHANNEL, m)})`);
   return md;
 }
@@ -112,9 +112,8 @@ async function showModel(m) {
   const pro = "LLM Prices Pro";
   const choice = await vscode.window.showInformationMessage(
     `${m.name} (${m.provider}): ${P.fmtUsd(m.input)} input, ${P.fmtUsd(m.output)} output per 1M tokens. Checked ${m.checked || "n/a"}.`,
-    pro, "Provider page");
+    pro);
   if (choice === pro) vscode.env.openExternal(vscode.Uri.parse(P.upgradeUrl(CHANNEL, m)));
-  if (choice === "Provider page" && m.source_url) vscode.env.openExternal(vscode.Uri.parse(m.source_url));
 }
 
 function activate(ctx) {
