@@ -62,3 +62,24 @@ test("dated ids resolve", () => {
   const { ctx } = load();
   assert.strictEqual(ctx.LLMPRICE("claude-sonnet-4-5", "provider"), "anthropic");
 });
+
+test("LLMAUDIT posts the range as CSV to the AI Spend audit and returns a summary", () => {
+  let sent = null;
+  const ctx = {
+    Utilities: { formatDate: (d) => d.toISOString().slice(0, 10) },
+    UrlFetchApp: {
+      fetch(url, opts) {
+        sent = { url, opts };
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ period: { first_day: "2026-12-01", last_day: "2026-12-02", days: 2 }, monthly_usd: 1000, savings_found_monthly_usd: 400, savings_found_yearly_usd: 4800, recommendations: 2, unlock: "https://spend.tensorust.com/checkout?plan=team&channel=sheets" }) };
+      },
+    },
+    CacheService: { getScriptCache: () => ({ get: () => null, getAll: () => ({}), putAll: () => {} }) },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "sheets", "Code.gs"), "utf8"), ctx);
+  const out = ctx.LLMAUDIT([["date", "model", "input_tokens", "output_tokens"], [new Date("2026-12-01T00:00:00Z"), "gpt-4o", 1000000, 100000], ["", "", "", ""]]);
+  assert.strictEqual(sent.url, "https://spend.tensorust.com/audit?channel=sheets");
+  assert.strictEqual(sent.opts.payload, "date,model,input_tokens,output_tokens\n2026-12-01,gpt-4o,1000000,100000");
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(out[1])), ["Savings found per month (USD)", 400]);
+  assert.throws(() => ctx.LLMAUDIT([["date"]]), /header row/);
+});
