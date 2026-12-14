@@ -65,3 +65,7 @@ test("upgrade links carry the channel and never a key", () => {
   assert.strictEqual(P.upgradeUrl("amo"), "https://prices.tensorust.com/?channel=amo");
   assert.strictEqual(P.upgradeUrl("openvsx", m), "https://prices.tensorust.com/models/anthropic/claude-opus-4-5?channel=openvsx");
 });
+
+test("dated snapshot ids are found by their undated name", () => {
+  assert.ok(P.lookup(index, "claude-sonnet-4-5").some((m) => m.model === "claude-sonnet-4-5-20250929"));
+});

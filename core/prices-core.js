@@ -56,6 +56,7 @@
     for (const m of doc.models) {
       add(m.model, m);
       for (const a of m.aliases) add(a, m);
+      for (const id of [m.model, ...m.aliases]) if (/-\d{8}$/.test(id)) add(id.replace(/-\d{8}$/, ""), m); // dated snapshot ids
       for (const id of [m.model, ...m.aliases]) {
         const slash = id.lastIndexOf("/");
         if (slash > 0) add(id.slice(slash + 1), m);
