@@ -3,7 +3,7 @@
   "name": "LLM Price Lens",
   "short_name": "LLM Price Lens",
   "version": "1.0.1",
-  "description": "Hover any LLM model name on provider pricing and docs pages to see its per-token price, cache and batch rates, and cheaper providers.",
+  "description": "Hover any LLM model name on pricing and docs pages to see its per-token price, cache and batch rates, and cheaper providers.",
   "homepage_url": "https://prices.tensorust.com/?channel=EXT_CHANNEL",
   "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "action": { "default_title": "LLM Price Lens", "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" } },
