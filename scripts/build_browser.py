@@ -17,6 +17,7 @@ DIST = ROOT / "dist"
 TARGETS = {
     "firefox": "amo",
     "edge": "edge-addons",
+    "chrome": "cws",
 }
 
 EXTENSIONS = {
