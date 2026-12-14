@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM Price Lens</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <strong>LLM Price Lens</strong>
+  <span id="asof" class="mut"></span>
+</header>
+<input id="q" type="search" placeholder="Model name, e.g. claude sonnet, gpt-5, gemini flash" autofocus>
+<div class="calc">
+  <label>Input tokens <input id="tin" type="number" min="0" step="1000" value="10000"></label>
+  <label>Output tokens <input id="tout" type="number" min="0" step="100" value="1000"></label>
+  <label>Calls <input id="calls" type="number" min="1" step="1" value="1"></label>
+</div>
+<table id="res"><thead><tr><th>Model</th><th>In /1M</th><th>Out /1M</th><th>Cost</th></tr></thead><tbody></tbody></table>
+<p id="empty" class="mut">Type to search the public price table, or hover model names on provider pricing and docs pages.</p>
+<button id="scan">Underline model names on this page</button>
+<a id="pro" class="pro" target="_blank" rel="noopener">Hourly prices, history and change alerts: LLM Prices Pro</a>
+<script src="prices-core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

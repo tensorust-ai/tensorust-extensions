@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "LLM Price Lens",
+  "short_name": "LLM Price Lens",
+  "version": "1.0.0",
+  "description": "Hover any LLM model name on provider pricing and docs pages to see its per-token price, cache and batch rates, and cheaper providers.",
+  "homepage_url": "https://prices.tensorust.com/?channel=EXT_CHANNEL",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "LLM Price Lens", "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" } },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://platform.openai.com/*", "https://openai.com/*", "https://developers.openai.com/*",
+        "https://www.anthropic.com/*", "https://docs.anthropic.com/*", "https://platform.claude.com/*", "https://docs.claude.com/*",
+        "https://ai.google.dev/*", "https://cloud.google.com/*",
+        "https://openrouter.ai/*", "https://docs.mistral.ai/*", "https://mistral.ai/*",
+        "https://docs.x.ai/*", "https://x.ai/*", "https://api-docs.deepseek.com/*",
+        "https://groq.com/*", "https://console.groq.com/*", "https://www.together.ai/*", "https://docs.together.ai/*",
+        "https://fireworks.ai/*", "https://docs.perplexity.ai/*", "https://cohere.com/*", "https://docs.cohere.com/*",
+        "https://aws.amazon.com/*", "https://docs.aws.amazon.com/*", "https://docs.litellm.ai/*",
+        "https://huggingface.co/*", "https://artificialanalysis.ai/*"
+      ],
+      "js": ["prices-core.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

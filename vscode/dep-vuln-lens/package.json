@@ -1,0 +1,33 @@
+{
+  "name": "dep-vuln-lens",
+  "displayName": "Dependency Vulnerability Lens",
+  "description": "Flags dependencies with known vulnerabilities right in package.json, Cargo.toml and requirements.txt, using the locked versions from package-lock.json and Cargo.lock. Shows the fixed version and the advisory. Free, no account.",
+  "version": "1.0.0",
+  "publisher": "tensorust",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://sbom.tensorust.com/?channel=openvsx",
+  "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "keywords": ["security", "vulnerability", "cve", "osv", "npm", "cargo", "rust", "pypi", "sbom", "supply chain", "audit"],
+  "activationEvents": ["workspaceContains:**/package.json", "workspaceContains:**/Cargo.toml", "workspaceContains:**/requirements*.txt", "onLanguage:json", "onLanguage:toml", "onLanguage:pip-requirements"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "depVulnLens.scan", "title": "Dependency Vulnerability Lens: Scan this manifest" },
+      { "command": "depVulnLens.pro", "title": "Dependency Vulnerability Lens: Watch shipped releases daily (SBOM Attest Pro)" }
+    ],
+    "configuration": {
+      "title": "Dependency Vulnerability Lens",
+      "properties": {
+        "depVulnLens.scanOnOpen": { "type": "boolean", "default": true, "description": "Scan manifests when they are opened and saved." },
+        "depVulnLens.severity": { "type": "string", "enum": ["error", "warning", "information"], "default": "warning", "description": "Diagnostic severity for vulnerable dependencies." }
+      }
+    }
+  },
+  "scripts": {
+    "prepare-media": "node ../../scripts/vscode_media.js dep-vuln-lens",
+    "package": "npm run prepare-media && vsce package --no-dependencies"
+  }
+}

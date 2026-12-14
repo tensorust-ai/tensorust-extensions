@@ -1,0 +1,16 @@
+{
+  "name": "tensorust-extensions",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Browser and editor extensions: LLM Price Lens, Restricted Party Check, Dependency Vulnerability Lens.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python scripts/build_browser.py",
+    "test": "node --test test/*.test.js",
+    "lint:firefox": "web-ext lint --source-dir dist/llm-price-lens-firefox && web-ext lint --source-dir dist/restricted-party-check-firefox"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "web-ext": "^8.0.0"
+  }
+}

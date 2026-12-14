@@ -1,0 +1,34 @@
+{
+  "name": "llm-price-lens",
+  "displayName": "LLM Price Lens",
+  "description": "See what every LLM model in your code costs: per-token prices inline and on hover, cache and batch rates, cheaper providers, and a cost calculator. OpenAI, Anthropic, Google, Mistral, xAI, DeepSeek, Bedrock, OpenRouter and more.",
+  "version": "1.0.0",
+  "publisher": "tensorust",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://prices.tensorust.com/?channel=openvsx",
+  "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Programming Languages"],
+  "keywords": ["llm", "openai", "anthropic", "claude", "gpt", "gemini", "pricing", "cost", "tokens", "ai"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "llmPriceLens.search", "title": "LLM Price Lens: Search model prices" },
+      { "command": "llmPriceLens.estimate", "title": "LLM Price Lens: Estimate the cost of a call" },
+      { "command": "llmPriceLens.refresh", "title": "LLM Price Lens: Refresh the price table" }
+    ],
+    "configuration": {
+      "title": "LLM Price Lens",
+      "properties": {
+        "llmPriceLens.inlinePrices": { "type": "boolean", "default": true, "description": "Show input/output prices after model names in the editor." },
+        "llmPriceLens.maxFileSizeKB": { "type": "number", "default": 512, "description": "Skip inline prices for files larger than this." }
+      }
+    }
+  },
+  "scripts": {
+    "prepare-media": "node ../../scripts/vscode_media.js llm-price-lens",
+    "package": "npm run prepare-media && vsce package --no-dependencies"
+  }
+}

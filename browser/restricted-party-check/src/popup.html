@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Restricted Party Check</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><strong>Restricted Party Check</strong><span id="asof" class="mut"></span></header>
+<input id="q" type="search" placeholder="Company name, e.g. Hikvision, ZTE Corporation" autofocus>
+<div id="out"></div>
+<button id="scan">Flag listed companies on this page</button>
+<div id="scanout"></div>
+<p class="mut">Lists: DoD Chinese Military Companies (1260H), FCC Covered List, DHS UFLPA Entity List, FAR 52.204-25 (Section 889), BIOSECURE. A name match is a lead to review, not a legal determination.</p>
+<a id="pro" class="pro" target="_blank" rel="noopener">A clean result does not clear subsidiaries or companies a listed party owns. Screen those with the premium feed</a>
+<script src="urp-core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

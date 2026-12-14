@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Restricted Party Check",
+  "short_name": "Restricted Party",
+  "version": "1.0.0",
+  "description": "Check company names against US restricted-party lists (DoD 1260H, FCC Covered List, UFLPA, Section 889, BIOSECURE) and flag them on any page.",
+  "homepage_url": "https://feed.tensorust.com/?channel=EXT_CHANNEL",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Restricted Party Check", "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" } },
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
+  "host_permissions": ["https://github.com/Mattbusel/us-restricted-parties/*", "https://release-assets.githubusercontent.com/*", "https://objects.githubusercontent.com/*"]
+}
