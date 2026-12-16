@@ -1,8 +1,8 @@
 {
   "name": "dep-vuln-lens",
   "displayName": "Dependency Vulnerability Lens",
-  "description": "Flags dependencies with known vulnerabilities right in package.json, Cargo.toml and requirements.txt, using the locked versions from package-lock.json and Cargo.lock. Shows the fixed version and the advisory. Free, no account.",
-  "version": "1.0.0",
+  "description": "Catch the vulnerable dependency before it ships: known vulnerabilities flagged inline in package.json, Cargo.toml and requirements.txt at the exact version your lockfile resolves, with the fixed version and the advisory one click away. Free, no account.",
+  "version": "1.0.1",
   "publisher": "tensorust",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -10,7 +10,7 @@
   "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Linters", "Other"],
-  "keywords": ["security", "vulnerability", "cve", "osv", "npm", "cargo", "rust", "pypi", "sbom", "supply chain", "audit"],
+  "keywords": ["security", "vulnerability", "cve", "osv", "npm", "cargo", "rust", "pypi", "sbom", "supply chain", "audit", "dependencies", "devsecops"],
   "activationEvents": ["workspaceContains:**/package.json", "workspaceContains:**/Cargo.toml", "workspaceContains:**/requirements*.txt", "onLanguage:json", "onLanguage:toml", "onLanguage:pip-requirements"],
   "main": "./extension.js",
   "contributes": {

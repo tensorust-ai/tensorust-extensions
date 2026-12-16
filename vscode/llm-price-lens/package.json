@@ -1,8 +1,8 @@
 {
   "name": "llm-price-lens",
   "displayName": "LLM Price Lens",
-  "description": "See what every LLM model in your code costs: per-token prices inline and on hover, cache and batch rates, cheaper providers, and a cost calculator. OpenAI, Anthropic, Google, Mistral, xAI, DeepSeek, Bedrock, OpenRouter and more.",
-  "version": "1.0.2",
+  "description": "Know what every AI call in your code costs before it ships: live per-token prices inline and on hover for every model you name, cache and batch rates, the same model cheaper at another provider, and a cost calculator. OpenAI, Anthropic, Google, Mistral, xAI, DeepSeek, Bedrock, OpenRouter and more.",
+  "version": "1.0.3",
   "publisher": "tensorust",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -10,7 +10,7 @@
   "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Other", "Programming Languages"],
-  "keywords": ["llm", "openai", "anthropic", "claude", "gpt", "gemini", "pricing", "cost", "tokens", "ai"],
+  "keywords": ["llm", "openai", "anthropic", "claude", "gpt", "gemini", "pricing", "cost", "tokens", "ai", "llm cost", "ai cost", "finops"],
   "activationEvents": ["onStartupFinished"],
   "main": "./extension.js",
   "contributes": {
