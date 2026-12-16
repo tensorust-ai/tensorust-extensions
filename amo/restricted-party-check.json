@@ -1,8 +1,22 @@
 {
-  "categories": { "firefox": ["search-tools"] },
-  "summary": { "en-US": "Check company names against US restricted-party lists (DoD 1260H Chinese military companies, FCC Covered List, UFLPA Entity List, Section 889, BIOSECURE) and highlight listed companies on any page." },
-  "description": { "en-US": "Restricted Party Check is a fast first screen for procurement, sales, compliance and research work.\n\n- Type a company name in the toolbar popup: legal suffixes (Co., Ltd., Inc., Corporation) are ignored, so \"Huawei Technologies Co., Ltd.\" and \"huawei technologies company\" both match.\n- Click \"Flag listed companies on this page\", or right-click any page: listed names are highlighted, with the list, the listing date and the source notice on hover.\n- Right-click selected text to check it.\n\nLists covered: DoD Chinese Military Companies (Section 1260H), FCC Covered List, DHS UFLPA Entity List, FAR 52.204-25 (Section 889) and BIOSECURE. Data is the free US Restricted Parties feed (CC BY 4.0), refreshed daily, with a bundled copy for offline use. The extension collects no data and only reads a page when you ask it to.\n\nA name match is a lead to review, not a legal determination. A clean result does not clear subsidiaries or companies owned or controlled by a listed party, which these lists do not name. The premium feed at feed.tensorust.com adds those ownership chains, identifiers and intraday changes." },
-  "homepage": { "en-US": "https://feed.tensorust.com/?channel=amo" },
-  "support_url": { "en-US": "https://github.com/tensorust-ai/tensorust-extensions/issues" },
-  "version": { "license": "MIT" }
+  "categories": {
+    "firefox": [
+      "search-tools"
+    ]
+  },
+  "summary": {
+    "en-US": "See a sanctioned company before you do business with it: listed names on US restricted-party lists (DoD 1260H, FCC Covered List, UFLPA, Section 889, BIOSECURE) are highlighted on any page, and any name can be checked in one click."
+  },
+  "description": {
+    "en-US": "One missed restricted party can cost a contract, an export licence or a reputation. Restricted Party Check puts the US lists in your browser, so the warning appears the moment the name does.\n\nRestricted Party Check is a fast first screen for procurement, sales, compliance and research work.\n\n- Type a company name in the toolbar popup: legal suffixes (Co., Ltd., Inc., Corporation) are ignored, so \"Huawei Technologies Co., Ltd.\" and \"huawei technologies company\" both match.\n- Click \"Flag listed companies on this page\", or right-click any page: listed names are highlighted, with the list, the listing date and the source notice on hover.\n- Right-click selected text to check it.\n\nLists covered: DoD Chinese Military Companies (Section 1260H), FCC Covered List, DHS UFLPA Entity List, FAR 52.204-25 (Section 889) and BIOSECURE. Data is the free US Restricted Parties feed (CC BY 4.0), refreshed daily, with a bundled copy for offline use. The extension collects no data and only reads a page when you ask it to.\n\nA name match is a lead to review, not a legal determination. A clean result does not clear subsidiaries or companies owned or controlled by a listed party, which these lists do not name. The premium feed at feed.tensorust.com adds those ownership chains, identifiers and intraday changes."
+  },
+  "homepage": {
+    "en-US": "https://feed.tensorust.com/?channel=amo"
+  },
+  "support_url": {
+    "en-US": "https://github.com/tensorust-ai/tensorust-extensions/issues"
+  },
+  "version": {
+    "license": "MIT"
+  }
 }
