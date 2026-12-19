@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Research Shortlist</title>
+<link rel="stylesheet" href="popup.css"><script defer src="format.js"></script><script defer src="popup.js"></script></head>
+<body>
+<header><strong>TENSORUST</strong><span id="count"></span></header>
+<h1>Research Shortlist</h1>
+<p>Right-click a selected role, a LinkedIn job search link or a public Instagram link to save it here.</p>
+<form id="capture">
+<label>Type<select id="kind"><option value="job">Job search</option><option value="public">Public link or Instagram handle</option></select></label>
+<div class="fields">
+<label><span id="item-label">Role or keywords</span><input id="input" maxlength="100" required placeholder="Data analyst" autocomplete="off"></label>
+<label id="where">Location<input id="location" maxlength="100" placeholder="Chicago" autocomplete="off"></label>
+</div>
+<button class="main" type="submit">Add to shortlist</button>
+</form>
+<p id="status" role="status"></p>
+<section id="entries" aria-label="Saved items"></section>
+<button id="export">Save CSV</button> <button id="clear">Clear list</button>
+<p class="privacy">Saved only in this browser until you remove it. Opening a tool shares the selected fields with Tensorust for a free preview. The tool waits for you to start the search. Paid features are optional.</p>
+<dialog id="confirm">
+<h2 id="prompt"></h2><p id="detail"></p>
+<div><button id="accept" class="main"></button> <button id="cancel">Cancel</button></div>
+</dialog>
+</body></html>

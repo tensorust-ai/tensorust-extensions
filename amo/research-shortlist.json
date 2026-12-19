@@ -1,0 +1,8 @@
+{
+  "categories": {"firefox":["search-tools"]},
+  "summary":{"en-US":"Build a local shortlist of job searches and public Instagram links. Remove tracking parameters, export CSV, or open a selected entry for a free preview."},
+  "description":{"en-US":"Right-click a selected role, a LinkedIn job search link or a public Instagram link to save it locally. You can also enter a search or handle from the toolbar. Review up to 100 entries, fill in locations, remove duplicates and export the list as CSV.\n\nThe extension does not read pages, collect browsing history, run searches in the background or require account access. Your shortlist stays in local extension storage. You can delete individual entries or clear the list. Only if you confirm a handoff does the browser open tools.tensorust.com with the chosen fields in the URL fragment. Start a search there separately. Public results depend on availability. The website has optional paid features.\n\nIndependent software from Tensorust, unaffiliated with LinkedIn or Instagram."},
+  "homepage":{"en-US":"https://github.com/tensorust-ai/tensorust-extensions/tree/master/browser/research-shortlist"},
+  "support_url":{"en-US":"https://github.com/tensorust-ai/tensorust-extensions/issues"},
+  "version":{"license":"MIT"}
+}

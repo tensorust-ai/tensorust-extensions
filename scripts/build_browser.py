@@ -21,6 +21,11 @@ TARGETS = {
 }
 
 EXTENSIONS = {
+    "research-shortlist": {
+        "gecko_id": "research-shortlist@tensorust.com",
+        "scripts": ["format.js"],
+        "icon": ("R", (20, 84, 79), (248, 250, 237)),
+    },
     "llm-price-lens": {
         "core": "prices-core.js",
         "gecko_id": "llm-price-lens@tensorust.com",
@@ -104,10 +109,11 @@ def build(name: str, target: str) -> Path:
             continue
         text = f.read_text(encoding="utf-8").replace("EXT_CHANNEL", channel)
         (out / f.name).write_text(text, encoding="utf-8")
-    shutil.copy(ROOT / "core" / spec["core"], out / spec["core"])
-    (out / "data").mkdir()
-    snap, dest, kind = spec["data"]
-    (out / "data" / dest).write_text(data_file(kind, ROOT / "core" / snap), encoding="utf-8")
+    if "core" in spec:
+        shutil.copy(ROOT / "core" / spec["core"], out / spec["core"])
+        (out / "data").mkdir()
+        snap, dest, kind = spec["data"]
+        (out / "data" / dest).write_text(data_file(kind, ROOT / "core" / snap), encoding="utf-8")
     (out / "icons").mkdir()
     glyph, bg, fg = spec["icon"]
     for s in (16, 32, 48, 128):
@@ -115,7 +121,8 @@ def build(name: str, target: str) -> Path:
 
     manifest = json.loads((src / "manifest.base.json").read_text(encoding="utf-8").replace("EXT_CHANNEL", channel))
     if target == "firefox":
-        manifest["background"] = {"scripts": [spec["core"], "background.js"]}
+        scripts = [spec["core"]] if "core" in spec else spec.get("scripts", [])
+        manifest["background"] = {"scripts": scripts + ["background.js"]}
         manifest["browser_specific_settings"] = {
             "gecko": {
                 "id": spec["gecko_id"],
