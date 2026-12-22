@@ -13,14 +13,15 @@ The answer sits in your status bar. Click it for the rest.
 - **How to stop it**: one line for each cause.
 - **Private**: it reads the token counts already on your computer. No sign-in, no keys, nothing sent anywhere.
 
-Works in Cursor, Windsurf, Antigravity, VSCodium and VS Code. Reads sessions of Claude Code and Codex, wherever you ran them: terminal, editor or app.
+Works in Cursor, Windsurf, Antigravity, VSCodium and VS Code. Reads sessions of Claude Code, Codex and Muse Code, wherever you ran them: terminal, editor or app.
 
 ## Good to know
 
 - Amounts are at API list prices. On a Pro, Max or ChatGPT plan you do not get this bill, but the same tokens eat your limits.
 - The first run reads 30 days of sessions and can take a minute if you use agents a lot. After that it only reads what is new.
 - Models without a known list price are named and left out. Web search fees are not included.
-- Moved your logs? Set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`.
+- Moved your logs? Set `CLAUDE_CONFIG_DIR`, `CODEX_HOME` or `XDG_DATA_HOME`.
+- In a terminal: `npx ai-bill` prints a receipt with what the same tokens cost elsewhere.
 
 ## Building on AI APIs?
 

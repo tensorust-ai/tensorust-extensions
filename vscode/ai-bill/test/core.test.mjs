@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { report, scan } from '../dist-test/core.mjs';
+import { elsewhere, lastMonth, report, scan } from '../dist-test/core.mjs';
 import { html, shareText } from '../dist-test/view.mjs';
+import { receipt } from '../dist-test/receipt.mjs';
 
 const NOW = Date.now(), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
 const claude = (id, ago, [i, a, b, r, o], model = 'claude-opus-5-6', extra = {}) => JSON.stringify({
@@ -72,5 +73,37 @@ test('the page escapes names and the shared text has none', () => {
   const r = report(scan({}, { now: NOW, from }), NOW), page = html(r, 'n');
   assert.ok(page.includes('&#60;shop&#62;') && !page.includes('<shop>'));
   assert.ok(!shareText(r).includes('shop'));
-  assert.ok(html(report({}, NOW), 'n').includes('No Claude Code or Codex'));
+  assert.ok(html(report({}, NOW), 'n').includes('No Claude Code, Codex and Muse Code sessions'));
+});
+
+// Field names from Muse Code 1.x session files. Muse Spark 1.3: $1.25 in, $0.15 cached, $4.25 out.
+const muse = (seq, ago, usage, model = 'muse-spark-1.3') => JSON.stringify({ schema_version: 1, stream: { kind: 'session', id: 's1' }, sequence: seq, recorded_at: (NOW - ago * 60_000) * 1000, record_type: 'event', payload_type: 'runtime.session', payload: { kind: 'run', event: { kind: 'model_completed', model, usage, duration_ms: 5 } } });
+
+test('muse code: cached tokens are part of the input, replays count once, contributor models have their own price', () => {
+  const meta = JSON.stringify({ sequence: 1, payload_type: 'runtime.session.metadata', payload: { record: { workspace_root: '/home/me/game' } } });
+  const child = JSON.stringify({ sequence: 9, payload_type: 'runtime.session', payload: { event: { kind: 'workflow_child_lifecycle', status: 'model_completed', usage: { input_tokens: 9e6 } } } });
+  const a = muse(2, 90, { input_tokens: 100_000, output_tokens: 1000, cached_tokens: 20_000, reasoning_tokens: 900 });
+  const b = muse(3, 10, { input_tokens: 101_000, output_tokens: 0, cached_tokens: 0, cache_read_tokens: 0 });
+  const c = muse(4, 9, { input_tokens: 101_000, output_tokens: 1000, cache_read_tokens: 100_000 }, 'muse-spark-1.3-contributor');
+  const { from } = setup({ 'session.jsonl': [meta, a, a, child, b, c] }, 'muse');
+  const m = report(scan({}, { now: NOW, from }), NOW).month;
+  assert.equal(m.requests, 3);
+  near(m.models['muse-spark-1.3'].usd, (80_000 * 1.25 + 20_000 * 0.15 + 1000 * 4.25 + 101_000 * 1.25) / 1e6);
+  near(m.models['muse-spark-1.3-contributor'].usd, (1000 * 0.1 + 100_000 * 0.002 + 1000 * 0.2) / 1e6);
+  near(m.twice, (100_000 * (1.25 - 0.15)) / 1e6);
+  assert.deepEqual([Object.keys(m.why), Object.keys(m.projects)], [['break'], ['game']]);
+});
+
+test('the receipt covers the last 30 days of use, even when that was long ago', () => {
+  const ago = 200 * 24 * 60, { dir, from } = setup({ 'x.jsonl': [claude('a', ago + 60, [0, 100_000, 0, 0, 1000]), claude('b', ago, [0, 101_000, 0, 0, 1000])] });
+  const then = new Date(NOW - ago * 60_000);
+  fs.utimesSync(path.join(dir, 'x.jsonl'), then, then);
+  const found = lastMonth('claude', { from, now: NOW });
+  near(report(found.files, found.end).month.usd, 0.52 + 0.525);
+  const sonnet = elsewhere(found.files, found.end).find((x) => x.name === 'Claude Sonnet 5.6');
+  near(sonnet.usd, (201_000 * 2 + 2000 * 10) / 1e6);
+  const text = receipt('claude', { from, now: NOW }).join('\n');
+  assert.match(text, /PAID TWICE +\$0\.4/);
+  assert.ok(text.split('\n').every((l) => l.length <= 42) && !text.includes('shop'));
+  assert.equal(receipt('claude', { from: [], now: NOW }), null);
 });

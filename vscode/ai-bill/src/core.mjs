@@ -1,4 +1,4 @@
-// Turns the token counts that Claude Code and Codex keep on this computer into dollars.
+// Turns the token counts that Claude Code, Codex and Muse Code keep on this computer into dollars.
 // Reads counts, model names, times and folder names. Never keeps prompts or answers.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +19,7 @@ export function sources(env = process.env, home = os.homedir()) {
     ...claude.map((d) => ({ tool: 'claude', dir: path.join(d, 'projects') })),
     { tool: 'codex', dir: path.join(codex, 'sessions') },
     { tool: 'codex', dir: path.join(codex, 'archived_sessions') },
+    { tool: 'muse', dir: path.join(env.XDG_DATA_HOME || path.join(home, '.local', 'share'), 'muse', 'sessions') },
   ];
 }
 
@@ -101,9 +102,29 @@ export function codexLine(text, state) {
   state.records.push({ t, k: `${t}:${total}`, m: state.model, i: Math.max(0, num(u.input_tokens) - r - w), w, r, o: num(u.output_tokens) });
 }
 
+export function museLine(text, state) {
+  let d; try { d = JSON.parse(text); } catch { return; }
+  if (d.payload_type === 'runtime.session.metadata') {
+    const root = d.payload?.record?.workspace_root;
+    if (root) state.project = path.basename(String(root).replace(/\\/g, '/'));
+    return;
+  }
+  const e = d.payload?.event, u = e?.usage;
+  if (e?.kind !== 'model_completed' || !u || !e.model) return;
+  // Written in microseconds. Cached tokens are part of the input.
+  const at = num(d.recorded_at), t = Math.floor(at > 1e14 ? at / 1000 : at > 1e11 ? at : at * 1000);
+  if (!t) return;
+  const all = num(u.input_tokens), r = Math.min(all, num(u.cache_read_tokens ?? u.cached_tokens));
+  const w = Math.min(all - r, num(u.cache_write_tokens));
+  const k = `${d.stream?.id ?? ''}:${d.sequence ?? t}`;
+  if (state.records.slice(-20).some((x) => x.k === k)) return;
+  state.records.push({ t, k, m: e.model, i: all - r - w, w, r, o: num(u.output_tokens) });
+}
+
 const READ = {
   claude: [['"output_tokens"'], claudeLine],
   codex: [['"token_count"', '"turn_context"', '"session_meta"'], codexLine],
+  muse: [['"model_completed"', '"runtime.session.metadata"'], museLine],
 };
 
 /** Bring `saved` (what an earlier scan returned) up to date. Only new bytes are read. */
@@ -128,11 +149,15 @@ export function scan(saved = {}, { now = Date.now(), days = 31, from = sources()
   return next;
 }
 
+const PROVIDER = { claude: 'anthropic', codex: 'openai', muse: 'openrouter' };
+// Meta's price for the models that let it train on your code. Not in the price table.
+const CONTRIBUTOR = { costUsage: (u) => ({ total: (u.input * 0.1 + u.cache_read * 0.002 + u.output * 0.2) / 1e6 }) };
 const prices = new Map();
 function priceOf(tool, r) {
   const id = `${tool}|${r.m}|${r.f ?? ''}|${r.g ?? ''}`;
   if (!prices.has(id)) {
-    let p = lookupProvider(tool === 'claude' ? 'anthropic' : 'openai', r.m.replace(/\[1m\]$/, ''));
+    let p = tool === 'muse' && /-contributor$/.test(r.m) ? CONTRIBUTOR
+      : lookupProvider(PROVIDER[tool] ?? tool, tool === 'muse' ? `meta/${r.m}` : r.m.replace(/\[1m\]$/, ''));
     if (p && r.f) p = p.tier('fast');
     if (p && r.g) p = p.withInferenceGeo(r.g);
     prices.set(id, p ?? null);
@@ -159,6 +184,7 @@ export function paidTwice(tool, prev, r) {
   const fresh = claude ? r.a + r.b : r.i + r.w;
   const tokens = Math.min(held - r.r, fresh);
   if (tokens < 2048) return null; // rounding, and starts too short to matter
+  // OpenAI's is 30 minutes. Meta names none, so half an hour away counts as a break there too.
   const life = claude ? (prev.b || prev.life ? 60 : 5) : 30;
   const why = prev.m !== r.m ? 'model' : r.t - prev.t > life * MIN ? 'break' : 'changed';
   // What the same tokens would have cost as a cache read.
@@ -211,3 +237,33 @@ export function report(files, now = Date.now()) {
 }
 
 export const usd = (x) => (x >= 1000 ? `$${Math.round(x).toLocaleString('en-US')}` : `$${x.toFixed(2)}`);
+
+/** The last 30 days in which `tool` was used, however long ago that was. */
+export function lastMonth(tool, { from = sources(), now = Date.now() } = {}) {
+  const mine = from.filter((s) => s.tool === tool);
+  let newest = 0;
+  for (const { dir } of mine) for (const f of walk(dir)) try { newest = Math.max(newest, fs.statSync(f).mtimeMs); } catch { /* gone */ }
+  if (!newest) return null;
+  const files = scan({}, { now: newest, from: mine });
+  const end = Object.values(files).reduce((n, f) => f.records.reduce((m, r) => Math.max(m, r.t), n), 0);
+  return end ? { files, end: Math.min(end, now) } : null;
+}
+
+const ELSEWHERE = [
+  ['openai', 'gpt-6.2-sol', 'GPT-6.2 Sol'], ['openrouter', 'meta/muse-wonder', 'Muse Wonder'], ['google', 'gemini-4-hydrogen', 'Gemini Hydrogen'],
+  ['deepseek', 'deepseek-v4-pro', 'DeepSeek V4 Pro'], ['xai', 'grok-4.7', 'Grok 4.7'], ['anthropic', 'claude-sonnet-5-6', 'Claude Sonnet 5.6'],
+];
+
+/** The same token counts at other models' list prices, cheapest first. */
+export function elsewhere(files, end) {
+  const d = new Date(dayOf(end)); d.setDate(d.getDate() - 29);
+  const start = d.getTime(), seen = new Set();
+  const found = ELSEWHERE.map(([provider, model, name]) => ({ name, model, price: lookupProvider(provider, model), usd: 0 })).filter((x) => x.price);
+  for (const { tool, records } of Object.values(files)) for (const r of records) {
+    if (seen.has(r.k) || r.t < start || cost(tool, r) == null) continue;
+    seen.add(r.k);
+    const usage = { input: r.i + (r.a ?? 0) + (r.b ?? 0) + (r.w ?? 0), cache_read: r.r, output: r.o };
+    for (const x of found) x.usd += x.price.costUsage(usage)?.total ?? 0;
+  }
+  return found.map(({ name, model, usd }) => ({ name, model, usd })).sort((a, b) => a.usd - b.usd);
+}

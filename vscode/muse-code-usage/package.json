@@ -1,0 +1,24 @@
+{
+  "name": "muse-code-usage",
+  "displayName": "Muse Code Usage and Cost (unofficial)",
+  "description": "Usage and cost meter for Meta's Muse Code: what Muse Spark and Muse Wonder used today, this week and this month in dollars, by model and project, and what was billed twice. In the status bar of Cursor, Windsurf, Antigravity and VS Code. Local, no sign-in.",
+  "version": "1.0.0",
+  "publisher": "tensorust",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": { "color": "#101418", "theme": "dark" },
+  "homepage": "https://prices.tensorust.com/?channel=openvsx&utm_source=muse-code-usage",
+  "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Visualization", "Other"],
+  "keywords": ["muse", "muse code", "muse usage", "muse cost", "muse code usage", "muse code cost", "muse spark", "muse wonder", "meta", "meta ai", "usage", "cost", "tokens", "token usage", "limits", "quota", "status bar", "tracker", "monitor", "meter", "cursor", "windsurf", "ai", "bill"],
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["workspace", "ui"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "museUsage.open", "title": "Muse Code Usage: What did it cost?" },
+      { "command": "museUsage.share", "title": "Muse Code Usage: Copy my numbers to share" }
+    ]
+  }
+}

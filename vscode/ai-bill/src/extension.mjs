@@ -4,17 +4,18 @@ import fs from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { usd } from './core.mjs';
+import { product } from './product.mjs';
 import { html, shareText } from './view.mjs';
 
 const EVERY = 60_000;
 let report, panel, running, timer;
 
 export function activate(context) {
-  const item = vscode.window.createStatusBarItem('aiBill', vscode.StatusBarAlignment.Right, 90);
-  item.name = 'AI Bill';
-  item.command = 'aiBill.open';
-  item.text = '$(credit-card) AI Bill';
-  item.tooltip = 'Reading your Claude Code and Codex sessions';
+  const item = vscode.window.createStatusBarItem(product.id, vscode.StatusBarAlignment.Right, 90);
+  item.name = product.title;
+  item.command = `${product.id}.open`;
+  item.text = `$(credit-card) ${product.title}`;
+  item.tooltip = `Reading your ${product.reads} sessions`;
   item.show();
   const dir = context.globalStorageUri.fsPath;
   fs.mkdirSync(dir, { recursive: true });
@@ -28,15 +29,15 @@ export function activate(context) {
     worker.once('message', (r) => {
       report = r;
       item.text = `$(credit-card) ${usd(r.today.usd)} today`;
-      item.tooltip = `AI Bill\n30 days: ${usd(r.month.usd)}, ${usd(r.month.twice)} of it paid twice\nAt API list prices. Click for details.`;
+      item.tooltip = `${product.title}\n30 days: ${usd(r.month.usd)}, ${usd(r.month.twice)} of it paid twice\nAt API list prices. Click for details.`;
       draw();
     });
-    worker.once('error', (e) => { item.tooltip = `AI Bill could not read your sessions: ${e.message}`; });
+    worker.once('error', (e) => { item.tooltip = `${product.title} could not read your sessions: ${e.message}`; });
     worker.once('exit', () => { running = undefined; done(); });
   }));
   const open = async () => {
     if (panel) { panel.reveal(); return; }
-    panel = vscode.window.createWebviewPanel('aiBill', 'AI Bill', vscode.ViewColumn.Active, { enableCommandUris: ['aiBill.share'] });
+    panel = vscode.window.createWebviewPanel(product.id, product.title, vscode.ViewColumn.Active, { enableCommandUris: [`${product.id}.share`] });
     panel.onDidDispose(() => { panel = undefined; }, null, context.subscriptions);
     if (report) draw();
     else panel.webview.html = '<p>Reading your sessions. The first time can take a minute.</p>';
@@ -49,8 +50,8 @@ export function activate(context) {
   };
   timer = setInterval(() => { if (vscode.window.state.focused) refresh(); }, EVERY);
   context.subscriptions.push(item, { dispose: () => clearInterval(timer) },
-    vscode.commands.registerCommand('aiBill.open', open),
-    vscode.commands.registerCommand('aiBill.share', share));
+    vscode.commands.registerCommand(`${product.id}.open`, open),
+    vscode.commands.registerCommand(`${product.id}.share`, share));
   refresh();
 }
 
