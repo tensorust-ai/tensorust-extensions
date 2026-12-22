@@ -1,0 +1,26 @@
+{
+  "name": "ai-bill",
+  "displayName": "AI Bill: Claude Code & Codex Usage, Cost and Waste",
+  "description": "See what Claude Code and Codex use today, this week and this month in dollars, how much of it was the same text paid for twice, and how to stop it. In the status bar of Cursor, Windsurf, Antigravity and VS Code. Local, no sign-in.",
+  "version": "1.0.0",
+  "publisher": "tensorust",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": { "color": "#101418", "theme": "dark" },
+  "homepage": "https://prices.tensorust.com/?channel=openvsx&utm_source=ai-bill",
+  "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Visualization", "Other"],
+  "keywords": ["claude", "claude code", "claude code usage", "codex", "codex usage", "usage", "token usage", "cost", "ai cost", "token", "tokens", "limits", "quota", "ccusage", "cursor", "windsurf", "antigravity", "anthropic", "openai", "opus", "sonnet", "prompt caching", "cache", "status bar", "tracker", "monitor", "spend", "budget", "bill"],
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["workspace", "ui"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "aiBill.open", "title": "AI Bill: What did my AI cost?" },
+      { "command": "aiBill.share", "title": "AI Bill: Copy my numbers to share" }
+    ]
+  },
+  "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

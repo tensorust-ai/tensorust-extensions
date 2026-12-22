@@ -1,0 +1,8 @@
+src/**
+test/**
+dist-test/**
+node_modules/**
+build.mjs
+package-lock.json
+.gitignore
+*.vsix
