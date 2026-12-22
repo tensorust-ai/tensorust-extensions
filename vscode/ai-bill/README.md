@@ -21,7 +21,7 @@ Works in Cursor, Windsurf, Antigravity, VSCodium and VS Code. Reads sessions of 
 - The first run reads 30 days of sessions and can take a minute if you use agents a lot. After that it only reads what is new.
 - Models without a known list price are named and left out. Web search fees are not included.
 - Moved your logs? Set `CLAUDE_CONFIG_DIR`, `CODEX_HOME` or `XDG_DATA_HOME`.
-- In a terminal: `npx ai-bill` prints a receipt with what the same tokens cost elsewhere.
+- In a terminal: `npx breakup-receipt` prints a receipt with what the same tokens cost elsewhere.
 
 ## Building on AI APIs?
 

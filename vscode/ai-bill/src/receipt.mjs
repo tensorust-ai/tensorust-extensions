@@ -25,6 +25,6 @@ export function receipt(tool = 'claude', options = {}) {
     line, row(`TOTAL (${m.requests.toLocaleString('en-US')} requests)`, usd(m.usd)),
     ...(m.twice >= 0.01 ? [row('  of which PAID TWICE', usd(m.twice)), ...why.map(([k, x]) => row(`    ${WHY[k]}`, usd(x)))] : ['  nothing paid twice. Respect.']),
     line, 'THE SAME TOKENS ELSEWHERE', ...others.map((x) => row(x.name, usd(x.usd))),
-    line, 'API list prices. Plans bill differently,', 'and other models count tokens differently.', '', mid("It's not you. It's the cache."), mid('npx ai-bill'),
+    line, 'API list prices. Plans bill differently,', 'and other models count tokens differently.', '', mid("It's not you. It's the cache."), mid('npx breakup-receipt'),
   ];
 }

@@ -2,7 +2,7 @@
   "name": "ai-bill",
   "displayName": "AI Bill: Claude Code & Codex Usage, Cost and Waste",
   "description": "See what Claude Code, Codex and Muse Code use today, this week and this month in dollars, how much of it was the same text paid for twice, and how to stop it. In the status bar of Cursor, Windsurf, Antigravity and VS Code. Local, no sign-in.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "tensorust",
   "license": "MIT",
   "icon": "media/icon.png",

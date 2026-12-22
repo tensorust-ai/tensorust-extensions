@@ -6,9 +6,9 @@ if (arg && !TOOLS.includes(arg)) {
   const asked = arg === '--help' || arg === '-h';
   console[asked ? 'log' : 'error'](`What did your AI coding agent cost, and what did you pay for twice?
 
-  npx ai-bill          the last 30 days of Claude Code, or of Codex or Muse Code if you have no Claude Code
-  npx ai-bill codex    the same for Codex
-  npx ai-bill muse     the same for Muse Code
+  npx breakup-receipt          the last 30 days of Claude Code, or of Codex or Muse Code if you have no Claude Code
+  npx breakup-receipt codex    the same for Codex
+  npx breakup-receipt muse     the same for Muse Code
 
 Reads the token counts already on this computer. Sends nothing anywhere.`);
   process.exit(asked ? 0 : 1);

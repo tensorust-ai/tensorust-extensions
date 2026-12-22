@@ -14,7 +14,7 @@ const read = (tool) => new Promise((done, fail) => {
 
 export default function aiBill(pi) {
   // Older Pi versions cannot draw an entry of their own; they get the same text as a notice.
-  pi.registerEntryRenderer?.('ai-bill', (entry, _options, theme) => {
+  pi.registerEntryRenderer?.('breakup-receipt', (entry, _options, theme) => {
     const box = new Box(2, 1, (text) => theme.bg('customMessageBg', text));
     for (const line of entry.data.lines) box.addChild(new Text(line.includes('PAID TWICE') ? theme.fg('warning', line) : line, 0, 0));
     return box;
@@ -25,22 +25,22 @@ export default function aiBill(pi) {
     handler: async (args, ctx) => {
       const tool = args?.trim();
       if (tool && !TOOLS.includes(tool)) { ctx.ui.notify('Use /breakup, /breakup codex or /breakup muse', 'warning'); return; }
-      ctx.ui.setStatus('ai-bill', 'Reading old sessions');
+      ctx.ui.setStatus('breakup-receipt', 'Reading old sessions');
       try {
         const lines = await read(tool || undefined);
-        if (lines && pi.registerEntryRenderer) pi.appendEntry('ai-bill', { lines });
+        if (lines && pi.registerEntryRenderer) pi.appendEntry('breakup-receipt', { lines });
         else if (lines) ctx.ui.notify(lines.join('\n'), 'info');
         else ctx.ui.notify('No Claude Code, Codex or Muse Code sessions found on this computer', 'info');
       } catch (e) {
-        ctx.ui.notify(`AI Bill could not read the sessions: ${e.message}`, 'error');
-      } finally { ctx.ui.setStatus('ai-bill', undefined); }
+        ctx.ui.notify(`Breakup receipt could not read the sessions: ${e.message}`, 'error');
+      } finally { ctx.ui.setStatus('breakup-receipt', undefined); }
     },
   });
   pi.on('session_start', (_event, ctx) => {
     // Said once, ever.
-    const seen = path.join(homedir(), '.ai-bill', 'pi-hello');
+    const seen = path.join(homedir(), '.breakup-receipt', 'pi-hello');
     if (!ctx.hasUI || existsSync(seen)) return;
     try { mkdirSync(path.dirname(seen), { recursive: true }); writeFileSync(seen, ''); } catch { return; }
-    ctx.ui.notify('AI Bill: type /breakup to see what Claude Code cost you', 'info');
+    ctx.ui.notify('Breakup receipt: type /breakup to see what Claude Code cost you', 'info');
   });
 }

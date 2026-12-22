@@ -1,19 +1,19 @@
-# ai-bill
+# breakup-receipt
 
 **What did Claude Code cost you, what did you pay for twice, and what would the same tokens cost elsewhere?**
 
 ```
-npx ai-bill
+npx breakup-receipt
 ```
 
-![A breakup receipt with example numbers](https://raw.githubusercontent.com/tensorust-ai/tensorust-extensions/master/npm/ai-bill/receipt.png)
+![A breakup receipt with example numbers](https://raw.githubusercontent.com/tensorust-ai/tensorust-extensions/master/npm/breakup-receipt/receipt.png)
 
 *Example numbers.*
 
 ## Moved to Pi?
 
 ```
-pi install npm:ai-bill
+pi install npm:breakup-receipt
 ```
 
 Then type `/breakup`. It reads your old Claude Code sessions, however long ago you left, and prints the receipt in the chat. It is not sent to the model. Use `/breakup codex` or `/breakup muse` for those.
