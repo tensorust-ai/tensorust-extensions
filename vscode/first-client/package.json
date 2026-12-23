@@ -1,0 +1,43 @@
+{
+  "name": "first-client",
+  "displayName": "First Client: Find Web Design Clients",
+  "description": "You can build a website with AI. Find a local business that needs one. Type a US city and a trade, see what is wrong with each website and what to charge. Free search in Cursor, Windsurf, Kiro, Antigravity, VSCodium and VS Code.",
+  "version": "1.0.0",
+  "publisher": "tensorust",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": { "color": "#f3e8d2", "theme": "light" },
+  "homepage": "https://firstclient.tensorust.com/?ch=openvsx",
+  "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions", "directory": "vscode/first-client" },
+  "bugs": { "email": "support@tensorust.com" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["freelance", "freelancer", "clients", "find clients", "web design", "web designer", "web development", "website", "website builder", "leads", "lead generation", "local business", "small business", "agency", "side hustle", "first client", "cold outreach", "pitch", "landing page", "no website", "vibe coding", "ai", "lovable", "cursor", "windsurf", "claude", "mcp"],
+  "activationEvents": [],
+  "extensionKind": ["ui", "workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "firstClient.find", "title": "Find businesses that need a website", "category": "First Client", "icon": "$(search)" },
+      { "command": "firstClient.connect", "title": "Connect your AI assistant", "category": "First Client", "icon": "$(plug)" }
+    ],
+    "viewsContainers": { "activitybar": [{ "id": "firstClient", "title": "First Client", "icon": "media/bar.svg" }] },
+    "views": { "firstClient": [{ "type": "webview", "id": "firstClient.search", "name": "Find clients", "icon": "media/bar.svg" }] },
+    "menus": { "view/title": [{ "command": "firstClient.connect", "when": "view == firstClient.search", "group": "navigation" }] },
+    "mcpServerDefinitionProviders": [{ "id": "firstClient.server", "label": "First Client" }],
+    "walkthroughs": [
+      {
+        "id": "start",
+        "title": "Find your first website client",
+        "description": "You can build the website. Here is who needs one.",
+        "steps": [
+          { "id": "find", "title": "Find a business that needs a website", "description": "Type a US city and pick a trade. You see what is wrong with each website and what to charge.\n[Find businesses](command:firstClient.find)\nSearching is free and needs no account.", "media": { "image": "media/walk-search.png", "altText": "A shopfront with a search for a city and a trade" }, "completionEvents": ["onCommand:firstClient.find"] },
+          { "id": "open", "title": "Open one", "description": "The button on a card opens our site. There you get the name, the contacts, the proof, a message to send and a build prompt. The first one is free and needs no email.\n[See the businesses](command:firstClient.search.focus)", "media": { "image": "media/walk-pitch.png", "altText": "An opened business with a message to send" }, "completionEvents": ["onCommand:firstClient.search.focus"] },
+          { "id": "connect", "title": "Let your assistant search", "description": "Your AI assistant can look for businesses while you chat with it.\n[Connect it](command:firstClient.connect)", "media": { "image": "media/walk-street.png", "altText": "Search results: shops with their names covered, the problem and a price" }, "completionEvents": ["onCommand:firstClient.connect"] }
+        ]
+      }
+    ]
+  },
+  "scripts": { "test": "node --test test/*.test.js" }
+}

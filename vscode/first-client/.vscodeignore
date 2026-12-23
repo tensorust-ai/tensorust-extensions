@@ -1,0 +1,8 @@
+test/**
+.gitignore
+*.vsix
+node_modules/**
+editor/
+shots/
+data/
+ext/
