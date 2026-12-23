@@ -62,7 +62,8 @@ function settingsFile(app, home) {
   return null;
 }
 const snippet = (key = "url") => JSON.stringify({ mcpServers: { [NAME]: { [key]: MCP } } }, null, 2);
-const cursorLink = () => `cursor://anysphere.cursor-deeplink/mcp/install?name=${NAME}&config=${encodeURIComponent(Buffer.from(JSON.stringify({ url: MCP })).toString("base64"))}`;
+/** Spaces at the end make the length a multiple of three, so the code has no = in it that a link could change. */
+const cursorLink = () => { const s = JSON.stringify({ url: MCP }); return `cursor://anysphere.cursor-deeplink/mcp/install?name=${NAME}&config=${Buffer.from(s.padEnd(Math.ceil(s.length / 3) * 3)).toString("base64url")}`; };
 
 /** Adds our entry and nothing else. Returns "added", "there" or "unreadable" (then the file stays as it is). */
 async function addServer(file, key) {
