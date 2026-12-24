@@ -1,0 +1,69 @@
+{
+  "name": "fin-primitives",
+  "version": "4.0.7",
+  "description": "743 streaming technical indicators for JavaScript and TypeScript in one WebAssembly engine: RSI, MACD, ATR, Bollinger Bands and the rest, with exact decimal math. No dependencies.",
+  "keywords": [
+    "technical-indicators",
+    "technical-analysis",
+    "trading",
+    "indicators",
+    "ta-lib",
+    "rsi",
+    "macd",
+    "atr",
+    "bollinger-bands",
+    "finance",
+    "quant",
+    "backtesting",
+    "streaming",
+    "wasm",
+    "rust",
+    "typescript",
+    "mcp",
+    "mcp-server"
+  ],
+  "homepage": "https://fin.tensorust.com/?channel=npm&utm_source=npm",
+  "license": "MIT",
+  "author": "Tensorust LLC",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./pro": {
+      "import": {
+        "types": "./pro.d.ts",
+        "default": "./dist/pro.mjs"
+      },
+      "require": {
+        "types": "./pro.d.cts",
+        "default": "./dist/pro.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "*.d.ts",
+    "*.d.cts",
+    "THIRD-PARTY-LICENSES.txt"
+  ],
+  "bin": {
+    "fin-primitives": "dist/mcp.mjs"
+  },
+  "mcpName": "com.tensorust/fin-primitives"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "fin-primitives",
+  "displayName": "Trading Indicators and Backtests for AI Chat",
+  "description": "Gives your editor's AI agent 743 technical indicators on your own price files, plus backtests and parameter sweeps. RSI, MACD, ATR, Bollinger Bands and more.",
+  "version": "1.0.0",
+  "publisher": "tensorust",
+  "license": "MIT",
+  "homepage": "https://fin.tensorust.com/?channel=openvsx",
+  "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.101.0" },
+  "categories": ["AI", "Data Science", "Other"],
+  "keywords": ["mcp", "trading", "technical indicators", "backtest", "rsi", "quant", "ai agent", "stocks", "crypto"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "mcpServerDefinitionProviders": [{ "id": "tensorust.fin-primitives", "label": "Trading Indicators and Backtests" }],
+    "commands": [
+      { "command": "finPrimitives.getKey", "title": "Get a Backtest Key (Free Plan)", "category": "Fin Primitives" },
+      { "command": "finPrimitives.setKey", "title": "Enter Backtest Key", "category": "Fin Primitives" },
+      { "command": "finPrimitives.copyConfig", "title": "Copy MCP Config for Another App", "category": "Fin Primitives" }
+    ]
+  }
+}
