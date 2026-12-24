@@ -2,7 +2,7 @@
   "name": "llm-price-lens",
   "displayName": "LLM Price Lens",
   "description": "Know what every AI call in your code costs before it ships: live per-token prices inline and on hover for every model you name, cache and batch rates, the same model cheaper at another provider, and a cost calculator. OpenAI, Anthropic, Google, Mistral, xAI, DeepSeek, Bedrock, OpenRouter and more.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "tensorust",
   "license": "MIT",
   "icon": "media/icon.png",

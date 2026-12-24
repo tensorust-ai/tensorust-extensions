@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
 
-  const PRICES_URL = "https://raw.githubusercontent.com/Mattbusel/llm-prices/main/prices.json";
+  const PRICES_URL = "https://prices.tensorust.com/prices.json";
   const PRO_URL = "https://prices.tensorust.com/";
   const FIRST_PARTY = ["anthropic", "openai", "google", "deepseek", "mistral", "xai", "cohere", "perplexity"];
 
