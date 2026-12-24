@@ -1,0 +1,50 @@
+{
+  "name": "n8n-nodes-sanctions-screening",
+  "version": "1.0.0",
+  "description": "Check vendors and customers against sanctions and banned-vendor lists in n8n: DoD 1260H, Section 889, FCC, UFLPA, OFAC, EU, UN, UK, and who owns them.",
+  "license": "MIT",
+  "homepage": "https://tensorust.com/restricted-parties",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "sanctions",
+    "ofac",
+    "kyb",
+    "kyc",
+    "aml",
+    "compliance",
+    "vendor-screening",
+    "1260h",
+    "section-889",
+    "uflpa"
+  ],
+  "author": {
+    "name": "Tensorust LLC",
+    "email": "support@tensorust.com"
+  },
+  "bugs": {
+    "email": "support@tensorust.com"
+  },
+  "files": [
+    "credentials",
+    "nodes"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "credentials/SanctionsScreeningApi.credentials.js"
+    ],
+    "nodes": [
+      "nodes/SanctionsScreening/SanctionsScreening.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

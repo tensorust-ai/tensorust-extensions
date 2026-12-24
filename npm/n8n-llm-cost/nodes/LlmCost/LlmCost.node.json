@@ -1,0 +1,26 @@
+{
+  "node": "n8n-nodes-llm-cost.llmCost",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "AI",
+    "Analytics"
+  ],
+  "alias": [
+    "token",
+    "cost",
+    "price",
+    "openai",
+    "claude",
+    "gemini",
+    "budget",
+    "spend"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://www.npmjs.com/package/n8n-nodes-llm-cost"
+      }
+    ]
+  }
+}

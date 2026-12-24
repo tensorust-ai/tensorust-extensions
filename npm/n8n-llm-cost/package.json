@@ -1,0 +1,50 @@
+{
+  "name": "n8n-nodes-llm-cost",
+  "version": "1.0.0",
+  "description": "See what your AI steps cost in n8n: add the dollars to every item, compare models and find a cheaper mix.",
+  "license": "MIT",
+  "homepage": "https://prices.tensorust.com/?channel=n8n-node",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "llm",
+    "ai",
+    "cost",
+    "openai",
+    "anthropic",
+    "tokens",
+    "pricing",
+    "llm-cost",
+    "token-usage",
+    "budget"
+  ],
+  "author": {
+    "name": "Tensorust LLC",
+    "email": "support@tensorust.com"
+  },
+  "bugs": {
+    "email": "support@tensorust.com"
+  },
+  "files": [
+    "credentials",
+    "nodes"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "credentials/LlmPricesProApi.credentials.js"
+    ],
+    "nodes": [
+      "nodes/LlmCost/LlmCost.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

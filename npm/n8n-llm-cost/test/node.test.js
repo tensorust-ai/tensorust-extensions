@@ -1,0 +1,13 @@
+const { test } = require('node:test'), assert = require('node:assert/strict'), { ctx } = require('./ctx.js'), { LlmCost: N } = require('../nodes/LlmCost/LlmCost.node.js');
+const items = [{ json: { m: 'gpt-4o-mini', i: 1e6, o: 1e6, c: 0 } }, { json: { m: 'openai/gpt-4o-mini', i: 1e6, o: 0, c: 1e6 } }, { json: { m: 'no-such', i: 5, o: 5, c: 0 } }], use = { model: (j) => j.m, input: (j) => j.i, output: (j) => j.o, cached: (j) => j.c };
+test('prices every item, unknown models get no cost and a warning', async () => {
+  const c = ctx(N, { operation: 'price', ...use }, items), [out] = await c.run(); assert.deepEqual(out.map((x) => x.json.llm_cost.usd), [0.75, 0.075, null]); assert.equal(out[0].json.i, 1e6); assert.match(c.hints[0].message, /no-such/); assert.equal(c.sent.length, 0);
+});
+test('compares, cheapest first', async () => { const c = ctx(N, { operation: 'compare', models: 'claude-opus-5-6, gpt-4o-mini,nope', input: 1e6, output: 1e6, cached: 5e5 }), r = (await c.run())[0][0].json.models; assert.deepEqual(r.map((x) => [x.model, x.usd]), [['gpt-4o-mini', 0.7125], ['claude-opus-5-6', 22.1], ['nope', null]]); });
+test('bad input', async () => { for (const p of [{ input: 1.5 }, { input: -1 }, { input: 1, cached: 2 }, { input: 'x' }, { model: '' }]) await assert.rejects(ctx(N, { operation: 'price', model: 'gpt-4o-mini', ...p }).run()); await assert.rejects(ctx(N, { operation: 'compare', models: ' , ' }).run()); });
+test('cheaper mix: key needed, one request with only models and counts', async () => {
+  const none = ctx(N, { operation: 'cheaper', ...use }, items); await assert.rejects(none.run(), (e) => /Pro/.test(e.message) && /channel=n8n-node/.test(e.description)); assert.equal(none.sent.length, 0);
+  const c = ctx(N, { operation: 'cheaper', days: 7, ...use }, [...items, items[0]].map((x) => ({ json: { ...x.json, prompt: 'SECRET' } })), { key: true, reply: () => ({ saved: 1 }) }), [out] = await c.run(); assert.deepEqual(out[0].json, { saved: 1 }); assert.equal(out[0].pairedItem.length, 4); assert.ok(!JSON.stringify(c.sent[0].body).includes('SECRET'));
+  assert.equal(c.sent[0].body.period_days, 7); assert.deepEqual(c.sent[0].body.usage[0], { model: 'gpt-4o-mini', uncached_input_tokens: 2e6, cached_input_tokens: 0, output_tokens: 2e6, requests: 2 });
+});
+test('history path and ended plan', async () => { const c = ctx(N, { operation: 'history', provider: 'a', model: 'b/c' }, undefined, { key: true, reply: () => ({ status: 402, body: { error: 'subscription ended' } }) }); await assert.rejects(c.run(), (e) => /ended/.test(e.message) && /checkout/.test(e.description)); assert.equal(c.sent[0].url, 'http://stand.in/v1/history/a/b%2Fc'); });
