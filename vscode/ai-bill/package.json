@@ -2,7 +2,7 @@
   "name": "ai-bill",
   "displayName": "AI Bill: Claude Code & Codex Usage, Cost and Waste",
   "description": "See what Claude Code, Codex and Muse Code use today, this week and this month in dollars, how much of it was the same text paid for twice, and how to stop it. In the status bar of Cursor, Windsurf, Antigravity and VS Code. Local, no sign-in.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "publisher": "tensorust",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -11,14 +11,18 @@
   "repository": { "type": "git", "url": "https://github.com/tensorust-ai/tensorust-extensions" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["AI", "Visualization", "Other"],
-  "keywords": ["claude", "claude code", "claude code usage", "codex", "codex usage", "muse code", "usage", "token usage", "cost", "ai cost", "token", "tokens", "limits", "quota", "ccusage", "cursor", "windsurf", "antigravity", "anthropic", "openai", "opus", "sonnet", "prompt caching", "cache", "status bar", "tracker", "monitor", "spend", "budget", "bill"],
+  "keywords": ["claude", "claude code", "claude code usage", "codex", "codex usage", "muse code", "usage", "token usage", "cost", "ai cost", "token", "tokens", "limits", "quota", "mcp", "ccusage", "cursor", "windsurf", "antigravity", "anthropic", "openai", "opus", "sonnet", "prompt caching", "cache", "status bar", "tracker", "monitor", "spend", "budget", "bill"],
   "activationEvents": ["onStartupFinished"],
   "extensionKind": ["workspace", "ui"],
   "main": "./dist/extension.js",
   "contributes": {
+    "mcpServerDefinitionProviders": [{ "id": "tensorust.ai-bill", "label": "AI Bill: what your AI agent cost" }],
+    "configuration": { "title": "AI Bill", "properties": { "aiBill.agentTools": { "type": "boolean", "default": true, "description": "Let your editor's AI agent answer what your AI costs. It reads the same local token counts as the meter." } } },
     "commands": [
       { "command": "aiBill.open", "title": "AI Bill: What did my AI cost?" },
-      { "command": "aiBill.share", "title": "AI Bill: Copy my numbers to share" }
+      { "command": "aiBill.share", "title": "AI Bill: Copy my numbers to share" },
+      { "command": "aiBill.getPro", "title": "AI Bill: Get LLM Prices Pro (find a cheaper model mix)" },
+      { "command": "aiBill.setKey", "title": "AI Bill: Enter LLM Prices Pro key" }
     ]
   },
   "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" },

@@ -6,6 +6,7 @@ import { Worker } from 'node:worker_threads';
 import { usd } from './core.mjs';
 import { product } from './product.mjs';
 import { html, shareText } from './view.mjs';
+import { agentTools } from './agent.mjs';
 
 const EVERY = 60_000;
 let report, panel, running, timer;
@@ -53,6 +54,7 @@ export function activate(context) {
     vscode.commands.registerCommand(`${product.id}.open`, open),
     vscode.commands.registerCommand(`${product.id}.share`, share));
   refresh();
+  if (product.id === 'aiBill') agentTools(context).catch(() => { /* the meter works without it */ });
 }
 
 export function deactivate() { clearInterval(timer); }

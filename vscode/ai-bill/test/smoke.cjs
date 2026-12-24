@@ -5,7 +5,7 @@ const item = { show() {} }, commands = {}, panel = { webview: {}, reveal() {}, o
 let copied = '';
 const vscode = { StatusBarAlignment: { Right: 2 }, ViewColumn: { Active: 1 }, env: { clipboard: { writeText: async (t) => { copied = t; } } },
   commands: { registerCommand: (n, f) => { commands[n] = f; return {}; } },
-  window: { state: { focused: true }, createStatusBarItem: () => item, createWebviewPanel: () => panel, showInformationMessage() {} } };
+  window: { state: { focused: true }, createStatusBarItem: () => item, createWebviewPanel: () => panel, showInformationMessage() {} }, workspace: { getConfiguration: () => ({ get: () => true }), onDidChangeConfiguration: () => ({}) }, EventEmitter: class { fire() {} } };
 const load = Module._load; Module._load = (n, ...a) => (n === 'vscode' ? vscode : load(n, ...a));
 const logs = path.join(dir, 'projects', 'p'); fs.mkdirSync(logs, { recursive: true });
 fs.writeFileSync(path.join(logs, 's.jsonl'), JSON.stringify({ type: 'assistant', timestamp: new Date().toISOString(), requestId: 'r', message: { id: 'm', model: 'claude-opus-5-6', usage: { input_tokens: 1000000, output_tokens: 0 } } }) + '\n');
